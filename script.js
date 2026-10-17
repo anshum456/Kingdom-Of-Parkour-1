@@ -1,6 +1,12 @@
 function preload() {
-  this.load.image("knight", "https://i.imgur.com/cnKW8ly.png");
-  
+  this.load.spritesheet("knight", "https://i.imgur.com/qdTU4vz.png", {
+    frameHeight: 32,
+    frameWidth: 32
+  });
+  this.load.spritesheet("walkingKnight", "https://i.imgur.com/awBvyx2.png", {
+    frameHeight: 32,
+    frameWidth: 32
+  });
   this.load.image("floor", "https://i.imgur.com/Vklqhtl.png");
   this.load.image("platformsThatGoUp", "https://i.imgur.com/M2WnWBM.png");
   this.load.image("platformsThatGoDown", "https://i.imgur.com/4vPjy3q.png");
@@ -13,6 +19,8 @@ function preload() {
   this.load.image("mukFloor", "https://i.imgur.com/kEtDfHK.png");
   this.load.image("Grimmy", "https://i.imgur.com/DYTzwMg.png");
   this.load.image("SPIKES", "https://i.imgur.com/OjPFwAp.png");
+  this.load.image("wallSludge", "https://i.imgur.com/xDOBFUq.png")
+  this.load.image("muckSludge", "https://i.imgur.com/fTnBxZr.png")
   this.load.audio(
     "medievalMusic",
     "https://res.cloudinary.com/aqjh9tmm/video/upload/v1791011564/kiravale-medieval-music-593694_3.mp3",
@@ -24,6 +32,41 @@ function preload() {
 }
 
 function create() {
+  for (let mudSludge = 0; mudSludge < 750; mudSludge++) {
+    let mudSludge1 = this.add
+      .image(60 + mudSludge * 384, 100, "wallSludge")
+      .setScale(3);
+  }
+  
+   for (let muckSludge = 0; muckSludge < 750; muckSludge++) {
+    let muckSludge1 = this.add
+      .image(60 + muckSludge * 384, 288100, "muckSludge")
+      .setScale(3);
+  }
+  
+  this.anims.create({
+    key: "idle",
+    // This tells Phaser to use all the frames from your spritesheet
+    frames: this.anims.generateFrameNumbers("knight", { start: 0, end: 3 }), 
+    frameRate: 8, // How fast it plays (8 frames per second)
+    repeat: -1    // -1 means it loops forever!
+});
+  
+  this.anims.create({
+    key: "walkingNow",
+    frames: [
+        { key: "knight" },                     // 1. Starts with your idle image
+        { key: "walkingKnight", frame: 0 },    // 2. Moves to walking frame 1
+        { key: "walkingKnight", frame: 1 },    // 3. Moves to walking frame 2
+        { key: "walkingKnight", frame: 2 },    // 4. Moves to walking frame 3
+        { key: "walkingKnight", frame: 3 }     // 5. Moves to walking frame 4
+    ],
+    frameRate: 8, // A little faster makes it feel like the Dino game!
+    repeat: -1     // Loops forever while moving
+});
+
+  
+  
   let bgm = this.sound.add("medievalMusic");
   bgm.play({
     loop: true,
@@ -44,6 +87,12 @@ function create() {
 
   this.player.body.setMaxVelocity(800, 2000); // Prevents gravity from pushing him too deep on high falls
   this.player.body.setFriction(0, 0);
+  
+
+// 2. Keep the knight in the very front layer so he is never cut off
+this.player.setDepth(2);
+  
+  this.player.play("idle");
 
   this.cameras.main.startFollow(this.player);
 
@@ -103,6 +152,8 @@ function create() {
       .image(2000 + mudCrystals * 2000, 610, "mudCrystal")
       .setScale(2);
   }
+  
+
 
   this.waterfall = this.add
     .tileSprite(7000, 250, 128, 500, "mudDrop")
@@ -278,16 +329,16 @@ this.add.text(
   200,
   "How to Play: use arrows or WASD and defeat bosses with clicks!",
   {
-    fontFamily: "Comic Sans MS",
+    fontFamily: "Arial",
     fontSize: "32px",
     fill: "#ff3300",
   },
 );
 
 this.add.text(200, 300, "KINGDOM OF PARKOUR: MUDDY HOLLOWS", {
-  fontFamily: "Comic Sans MS",
+  fontFamily: "Arial",
   fontSize: "32px",
-  fill: "#442200",
+  fill: "#eeff00",
 });
 
 this.add.text(
@@ -498,15 +549,16 @@ function update() {
   // === FIXED ANIMATION AND MOVEMENT TIMELINE STARTS HERE ===
   if (this.cursors.right.isDown) {
     this.player.setVelocityX(160); // Moves right
-    this.player.setFlipX(false); // Faces right naturally
+    this.player.setFlipX(false);// Faces right naturally
+    this.player.play("walkingNow", true);
     
   } else if (this.cursors.left.isDown) {
     this.player.setVelocityX(-160); // Goes left
     this.player.setFlipX(true); // Flips the knight to face left!
-    
+    this.player.play("walkingNow", true);
   } else {
     this.player.setVelocityX(0); // Stops moving when keys are let go
-    
+    this.player.play("idle", true);
   }
 
   if (this.cursors.up.isDown && this.player.body.touching.down) {
