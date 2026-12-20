@@ -318,12 +318,61 @@ this.tweens.add({
   levelPlatforms.create(10184, 400, "platformsThatGoDown")
   this.slippyGroup.create(10184, 399, "slippySlip")
   levelPlatforms.create(10280, 400, "platformsThatGoDown")
-  levelPlatforms.create(10434, 300, "platformsThatGoDown")
+  levelPlatforms.create(10434, 300, "platformsThatGoUp")
   //LVL 10
   levelPlatforms.create(11080, 320, "platformsThatGoDown");
   levelPlatforms.create(11280, 420, "platformsThatGoDown");
   levelPlatforms.create(11480, 360, "platformsThatGoUp");
   levelPlatforms.create(11680, 280, "platformsThatGoUp");
+  //LVL11
+  levelPlatforms.create(12360, 400, "platformsThatGoDown");
+  levelPlatforms.create(12456, 400, "platformsThatGoDown");
+  levelPlatforms.create(12456, 304, "platformsThatGoUp")
+  levelPlatforms.create(12458, 208, "platformsThatGoUp")
+  levelPlatforms.create(12552, 400, "platformsThatGoDown");
+  levelPlatforms.create(12648, 400, "platformsThatGoDown");
+  levelPlatforms.create(12648, 304, "platformsThatGoUp")
+  levelPlatforms.create(12650, 208, "platformsThatGoUp")
+  levelPlatforms.create(12744, 400, "platformsThatGoDown");
+  levelPlatforms.create(12840, 400, "platformsThatGoDown");
+  levelPlatforms.create(12840, 304, "platformsThatGoUp")
+  levelPlatforms.create(12842, 208, "platformsThatGoUp")
+  levelPlatforms.create(12994, 400, "platformsThatGoDown");
+  //LVL12
+  levelPlatforms.create(13440, 400, "platformsThatGoDown");
+  levelPlatforms.create(13536, 400, "platformsThatGoDown");
+  this.slippyGroup.create(13536, 399, "slippySlip")
+  levelPlatforms.create(13632, 400, "platformsThatGoDown");
+  this.slippyGroup.create(13632, 399, "slippySlip")
+  levelPlatforms.create(13728, 400, "platformsThatGoDown");
+  this.slippyGroup.create(13828, 399, "slippySlip")
+  levelPlatforms.create(13824, 400, "platformsThatGoDown");
+  this.slippyGroup.create(13824, 399, "slippySlip")
+  levelPlatforms.create(13920, 400, "platformsThatGoDown");
+  this.slippyGroup.create(13920, 399, "slippySlip")
+  levelPlatforms.create(14016, 400, "platformsThatGoDown");
+  this.slippyGroup.create(14016, 399, "slippySlip")
+  levelPlatforms.create(14112, 400, "platformsThatGoDown");
+  levelPlatforms.create(14112, 304, "platformsThatGoUp")
+  levelPlatforms.create(14114, 208, "platformsThatGoUp")
+  //LVL 13
+  levelPlatforms.create(14620, 320, "platformsThatGoDown"); 
+  levelPlatforms.create(14780, 410, "platformsThatGoDown"); 
+  levelPlatforms.create(14940, 500, "platformsThatGoDown"); 
+  levelPlatforms.create(15100, 410, "platformsThatGoUp");   
+  levelPlatforms.create(15250, 320, "platformsThatGoUp"); 
+  levelPlatforms.create(15380, 300, "platformsThatGoUp");
+  //LVL 14
+  levelPlatforms.create(15880, 320, "platformsThatGoDown");
+  levelPlatforms.create(16080, 420, "platformsThatGoDown");
+  levelPlatforms.create(16280, 360, "platformsThatGoUp");
+  levelPlatforms.create(16480, 280, "platformsThatGoUp");
+  //LVL 15
+  levelPlatforms.create(17000, 200, "platformsThatGoDown")
+  levelPlatforms.create(17200, 220, "platformsThatGoDown")
+  levelPlatforms.create(17400, 300, "platformsThatGoDown")
+  levelPlatforms.create(17600, 220, "platformsThatGoUp")
+  levelPlatforms.create(17800, 200, "platformsThatGoUp")
    
   this.isSlipping = false;
 
